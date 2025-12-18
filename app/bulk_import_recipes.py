@@ -1,16 +1,21 @@
 import requests
 import json
 import time
+import os
 from datetime import datetime
 from es_utils import ElasticsearchManager
 from config import ES_HOSTS
 
-API_KEY = "db5e4c5cb17941508e40"
+API_KEY = os.getenv("FOOD_API_KEY")
 SERVICE_ID = "COOKRCP01"
 DATA_TYPE = "json"
 
 def fetch_and_index_recipes():
     """Fetch all recipes from the Food Safety Korea API and index them into Elasticsearch."""
+    if not API_KEY:
+        print("Error: FOOD_API_KEY environment variable not set.")
+        return
+        
     manager = ElasticsearchManager(hosts=ES_HOSTS)
     if not manager.wait_for_es():
         print("Elasticsearch is not available. Exiting.")

@@ -3,6 +3,8 @@ from es_utils import ElasticsearchManager
 from config import ES_HOSTS
 
 app = Flask(__name__)
+app.config.from_object('config')  # Load config from config.py
+
 es_manager = ElasticsearchManager(hosts=ES_HOSTS)
 
 @app.route('/count_documents', methods=['GET'])
