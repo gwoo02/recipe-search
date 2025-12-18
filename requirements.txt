@@ -1,0 +1,4 @@
+flask
+elasticsearch==8.11.0
+requests
+beautifulsoup4
